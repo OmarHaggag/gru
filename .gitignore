@@ -1,0 +1,62 @@
+# ==========================================
+# 1. Build Artifacts & Compiled Files
+# ==========================================
+*.o
+*.obj
+*.out
+*.exe
+*.d
+*.gch
+*.pch
+*.so
+*.dylib
+*.dll
+*.a
+*.lib
+
+# Ignore the main executable
+gru
+
+# Ignore build directories (if you switch to CMake later)
+build/
+bin/
+obj/
+
+# ==========================================
+# Claude Code (project-specific settings — PUSH)
+# ==========================================
+.claude/CLAUDE.md
+
+# ==========================================
+# 2. Project Specific (RAG & Data)
+# ==========================================
+# Ignore the data folder contents to avoid leaking Verilog/RTL files
+data/*
+!data/.gitkeep
+
+# Ignore vector database indexes (hnswlib saves)
+*.index
+*.bin
+*.vec
+
+# ==========================================
+# 3. IDEs & Text Editors
+# ==========================================
+# VS Code
+.vscode/
+*.code-workspace
+
+# Vim / Emacs
+*.swp
+*.swo
+*~
+
+# JetBrains (CLion)
+.idea/
+cmake-build-*/
+
+# ==========================================
+# 4. OS Generated Files
+# ==========================================
+.DS_Store
+Thumbs.db
