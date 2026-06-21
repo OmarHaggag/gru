@@ -34,6 +34,10 @@ obj/
 data/*
 !data/.gitkeep
 
+# Vendored header-only deps are cloned locally (not committed as nested repos).
+# See README for the required libs: hnswlib, nlohmann/json.
+third_party/
+
 # Ignore vector database indexes (hnswlib saves)
 *.index
 *.bin

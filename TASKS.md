@@ -1,6 +1,6 @@
 # Demo Day Tasks
 
-- [ ] **Task 1**: Implement `http_client.cpp` using `libcurl` to send POST requests to:
+- [x] **Task 1**: Implement `http_client.cpp` using `libcurl` to send POST requests to:
   - `http://localhost:11434/api/generate` (Ollama)
   - `http://localhost:11434/api/embeddings` (Ollama)
   - HuggingFace Inference API (for `--provider huggingface`)
