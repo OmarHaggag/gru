@@ -8,6 +8,53 @@ Designed to parse hardware description languages (Verilog/SystemVerilog), build 
 - **Language**: C++17
 - **Dependencies**: `hnswlib` (header-only), `nlohmann/json` (header-only), `libcurl` (HTTP client)
 - **Inference**: Ollama, llama.cpp, or HuggingFace Inference API
+- **Entry source**: `src/gru.cpp` (compiles to the `gru` binary)
+
+## Setup & Build
+
+The two header-only libraries are **not** committed — a bootstrap script
+fetches them into `third_party/`. `libcurl` is a system dependency you install
+via your package manager.
+
+### Linux / macOS
+
+```bash
+# 1. install libcurl dev headers (one-time, system)
+sudo apt-get install -y libcurl4-openssl-dev   # Debian/Ubuntu
+# sudo dnf install -y libcurl-devel            # Fedora
+# brew install curl                            # macOS
+
+# 2. fetch header-only deps + build
+bash setup.sh
+make
+./gru --help
+```
+
+### Windows
+
+The Makefile is GNU make. Easiest path is **WSL (Ubuntu)** — then the steps
+above run unchanged:
+
+```powershell
+# from PowerShell, fetch deps into third_party\
+powershell -ExecutionPolicy Bypass -File setup.ps1
+
+# then in WSL (Ubuntu):
+#   sudo apt-get install -y libcurl4-openssl-dev build-essential
+#   bash setup.sh && make && ./gru --help
+```
+
+Native Windows alternatives (if you avoid WSL): MSYS2 MinGW
+(`pacman -S mingw-w64-ucrt-x86_64-curl make`), or vcpkg + CMake (not yet
+provided — switch the build to CMake if you need this path).
+
+### Build targets
+
+| Command       | Effect                                             |
+|---------------|----------------------------------------------------|
+| `make`        | Build the `gru` binary from `src/*.cpp`            |
+| `make check`  | Compile each `src/*.cpp` to `.o` (no link)         |
+| `make clean`  | Remove `build/` and the `gru` binary               |
 
 ## Supported File Types
 

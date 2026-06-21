@@ -9,7 +9,7 @@
   - `.sv` (SystemVerilog): chunk by `module`...`endmodule` and `interface`...`endinterface`
   - `.csv`, `.pdf`, `.html`: text extraction + chunking by `--chunk-size` / `--chunk-overlap`
 - [ ] **Task 3**: Implement `rag_engine.cpp` to initialize and use a 1-layer `hnswlib` L2 space index
-- [ ] **Task 4**: Implement `main.cpp` with full CLI flag parsing:
+- [ ] **Task 4**: Implement `gru.cpp` with full CLI flag parsing:
   - `--path`, `--provider`, `--model`, `--api`, `--embed-model`, `--mode`
   - `--index-dir`, `--rebuild`
   - `--chunk-size`, `--chunk-overlap`, `--top-k`
